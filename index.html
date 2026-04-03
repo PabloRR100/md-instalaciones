@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Montajes Macgyver | Ingenio sin Límites</title>
+  <meta name="description" content="Montajes Macgyver - Automatismos, estructuras metálicas, casas prefabricadas y desarrollo de ideas en Sevilla. Manuel Díaz, ingenio sin límites.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════
+       STARK INDUSTRIES DESIGN SYSTEM
+       Arc Reactor Blue / Iron Gold / Deep Black
+    ═══════════════════════════════════════════ */
+    :root {
+      --bg-primary: #06080d;
+      --bg-secondary: #0b0e17;
+      --bg-card: #0d1120;
+      --bg-card-hover: #111830;
+      --arc-blue: #00b4d8;
+      --arc-blue-bright: #00e5ff;
+      --arc-blue-dim: #005f73;
+      --iron-gold: #e8a815;
+      --iron-gold-bright: #ffc233;
+      --iron-red: #c0392b;
+      --iron-red-bright: #e74c3c;
+      --text-primary: #e8eaf0;
+      --text-secondary: #8892a4;
+      --text-dim: #4a5568;
+      --border-subtle: rgba(0, 180, 216, 0.12);
+      --border-glow: rgba(0, 180, 216, 0.4);
+      --glow-blue: 0 0 30px rgba(0, 180, 216, 0.3);
+      --glow-gold: 0 0 30px rgba(232, 168, 21, 0.3);
+      --font-display: 'Orbitron', sans-serif;
+      --font-body: 'Rajdhani', sans-serif;
+      --font-mono: 'Share Tech Mono', monospace;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    /* ═══════════ SCANLINE OVERLAY ═══════════ */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 180, 216, 0.015) 2px,
+        rgba(0, 180, 216, 0.015) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ═══════════ GRID BACKGROUND ═══════════ */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 180, 216, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 180, 216, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ═══════════ NAVIGATION ═══════════ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(6, 8, 13, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      padding: 0.6rem 2rem;
+      background: rgba(6, 8, 13, 0.95);
+      border-bottom-color: var(--border-glow);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--arc-blue);
+      text-decoration: none;
+      position: relative;
+    }
+
+    .nav-logo span {
+      color: var(--iron-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: none;
+      position: relative;
+      padding: 0.3rem 0;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--arc-blue);
+      box-shadow: var(--glow-blue);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--arc-blue-bright); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--arc-blue);
+      transition: all 0.3s;
+    }
+
+    /* ═══════════ HERO SECTION ═══════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    /* Arc Reactor */
+    .arc-reactor {
+      width: 200px;
+      height: 200px;
+      position: relative;
+      margin-bottom: 3rem;
+    }
+
+    .arc-reactor .core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 40px;
+      height: 40px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--arc-blue-bright) 0%, var(--arc-blue) 40%, transparent 70%);
+      box-shadow: 0 0 60px var(--arc-blue), 0 0 120px rgba(0, 180, 216, 0.4);
+      animation: pulse-core 2s ease-in-out infinite;
+    }
+
+    .arc-reactor .ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
+      border: 2px solid var(--arc-blue);
+      transform: translate(-50%, -50%);
+      opacity: 0.6;
+    }
+
+    .arc-reactor .ring:nth-child(2) {
+      width: 80px;
+      height: 80px;
+      animation: spin-ring 8s linear infinite;
+      border-style: dashed;
+    }
+
+    .arc-reactor .ring:nth-child(3) {
+      width: 120px;
+      height: 120px;
+      animation: spin-ring 12s linear infinite reverse;
+      border-color: var(--iron-gold);
+      opacity: 0.3;
+    }
+
+    .arc-reactor .ring:nth-child(4) {
+      width: 160px;
+      height: 160px;
+      animation: spin-ring 16s linear infinite;
+      border-style: dotted;
+      opacity: 0.2;
+    }
+
+    .arc-reactor .ring:nth-child(5) {
+      width: 200px;
+      height: 200px;
+      border: 1px solid var(--arc-blue-dim);
+      opacity: 0.15;
+    }
+
+    @keyframes pulse-core {
+      0%, 100% { box-shadow: 0 0 60px var(--arc-blue), 0 0 120px rgba(0, 180, 216, 0.4); }
+      50% { box-shadow: 0 0 80px var(--arc-blue-bright), 0 0 160px rgba(0, 229, 255, 0.5); }
+    }
+
+    @keyframes spin-ring {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title .line1 { color: var(--text-primary); }
+    .hero-title .line2 {
+      color: var(--arc-blue);
+      text-shadow: 0 0 40px rgba(0, 180, 216, 0.5);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-mono);
+      font-size: clamp(0.75rem, 1.5vw, 1rem);
+      color: var(--iron-gold);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-top: 1rem;
+      opacity: 0;
+      animation: fade-up 1s ease 1.5s forwards;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--text-secondary);
+      margin-top: 2rem;
+      max-width: 600px;
+      font-weight: 300;
+      opacity: 0;
+      animation: fade-up 1s ease 2s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1.5rem;
+      opacity: 0;
+      animation: fade-up 1s ease 2.5s forwards;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      position: relative;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: transparent;
+      color: var(--arc-blue);
+      border: 1px solid var(--arc-blue);
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+
+    .btn-primary:hover {
+      background: rgba(0, 180, 216, 0.1);
+      box-shadow: var(--glow-blue);
+      color: var(--arc-blue-bright);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--iron-gold);
+      border: 1px solid rgba(232, 168, 21, 0.4);
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+
+    .btn-secondary:hover {
+      background: rgba(232, 168, 21, 0.08);
+      box-shadow: var(--glow-gold);
+      color: var(--iron-gold-bright);
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══════════ SECTION COMMONS ═══════════ */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 8rem 2rem;
+    }
+
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 4rem;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--iron-gold);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .section-title span { color: var(--arc-blue); }
+
+    .section-line {
+      width: 60px;
+      height: 2px;
+      background: var(--arc-blue);
+      margin-top: 1.5rem;
+      box-shadow: var(--glow-blue);
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin-top: 1.5rem;
+      font-weight: 300;
+    }
+
+    /* ═══════════ SERVICIOS ═══════════ */
+    #servicios { background: var(--bg-secondary); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--arc-blue), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .service-card:hover {
+      border-color: var(--border-glow);
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .service-number {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      color: var(--arc-blue-dim);
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .service-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      padding: 0.3rem 0.8rem;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .service-card:hover .service-tag {
+      border-color: rgba(0, 180, 216, 0.2);
+      color: var(--text-secondary);
+    }
+
+    /* ═══════════ LABORATORIO ═══════════ */
+    #laboratorio {
+      background: var(--bg-primary);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .lab-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+
+    .lab-text p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    .lab-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-box {
+      border: 1px solid var(--border-subtle);
+      padding: 1.5rem;
+      text-align: center;
+      background: var(--bg-card);
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--arc-blue);
+      text-shadow: 0 0 30px rgba(0, 180, 216, 0.3);
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 0.5rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      transition: all 0.4s;
+      position: relative;
+    }
+
+    .project-card:hover {
+      border-color: var(--iron-gold);
+      transform: translateY(-3px);
+    }
+
+    .project-visual {
+      height: 200px;
+      background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 180, 216, 0.05), rgba(232, 168, 21, 0.05));
+    }
+
+    .project-body {
+      padding: 2rem;
+    }
+
+    .project-status {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--iron-gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .project-card h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .project-card p {
+      color: var(--text-secondary);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* ═══════════ SOBRE MANUEL ═══════════ */
+    #sobre {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-frame {
+      border: 1px solid var(--border-subtle);
+      padding: 2rem;
+      background: var(--bg-card);
+      position: relative;
+    }
+
+    .about-frame::before {
+      content: 'PROFILE // FOUNDER';
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      color: var(--arc-blue-dim);
+      position: absolute;
+      top: -0.5rem;
+      left: 1rem;
+      background: var(--bg-card);
+      padding: 0 0.5rem;
+    }
+
+    .about-icon {
+      font-size: 5rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .about-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-role {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--iron-gold);
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-meta {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1rem;
+    }
+
+    .about-meta-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(0,180,216,0.05);
+    }
+
+    .about-meta-key {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .about-meta-val {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .about-content h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--arc-blue);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-content h3:first-child { margin-top: 0; }
+
+    .about-content p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .about-content .highlight {
+      color: var(--iron-gold);
+      font-weight: 500;
+    }
+
+    /* ═══════════ CONTACTO ═══════════ */
+    #contacto {
+      background: var(--bg-primary);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .contact-info-list {
+      list-style: none;
+      margin-top: 2rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .contact-info-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+    }
+
+    .contact-info-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--arc-blue-dim);
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-info-value {
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .contact-info-value a {
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-info-value a:hover { color: var(--arc-blue); }
+
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 3rem;
+      position: relative;
+    }
+
+    .contact-form::before {
+      content: 'TRANSMISSION // SECURE';
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      color: var(--arc-blue-dim);
+      position: absolute;
+      top: -0.5rem;
+      left: 1.5rem;
+      background: var(--bg-card);
+      padding: 0 0.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 1rem;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--arc-blue);
+      box-shadow: 0 0 0 1px rgba(0, 180, 216, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    .form-submit {
+      width: 100%;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 1.2rem;
+      background: transparent;
+      color: var(--arc-blue);
+      border: 1px solid var(--arc-blue);
+      cursor: pointer;
+      transition: all 0.3s;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+
+    .form-submit:hover {
+      background: rgba(0, 180, 216, 0.1);
+      box-shadow: var(--glow-blue);
+    }
+
+    /* ═══════════ FOOTER ═══════════ */
+    footer {
+      position: relative;
+      z-index: 1;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding: 3rem 2rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      color: var(--text-dim);
+    }
+
+    .footer-brand span { color: var(--arc-blue-dim); }
+
+    .footer-legal {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+    }
+
+    .footer-social a:hover {
+      border-color: var(--arc-blue);
+      color: var(--arc-blue);
+    }
+
+    /* ═══════════ SCROLL ANIMATIONS ═══════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ═══════════ HUD CORNER DECORATIONS ═══════════ */
+    .hud-corner {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+    }
+
+    .hud-corner::before,
+    .hud-corner::after {
+      content: '';
+      position: absolute;
+      background: var(--arc-blue-dim);
+    }
+
+    .hud-corner--tl { top: 1rem; left: 1rem; }
+    .hud-corner--tl::before { top: 0; left: 0; width: 20px; height: 1px; }
+    .hud-corner--tl::after { top: 0; left: 0; width: 1px; height: 20px; }
+
+    .hud-corner--tr { top: 1rem; right: 1rem; }
+    .hud-corner--tr::before { top: 0; right: 0; width: 20px; height: 1px; }
+    .hud-corner--tr::after { top: 0; right: 0; width: 1px; height: 20px; }
+
+    .hud-corner--bl { bottom: 1rem; left: 1rem; }
+    .hud-corner--bl::before { bottom: 0; left: 0; width: 20px; height: 1px; }
+    .hud-corner--bl::after { bottom: 0; left: 0; width: 1px; height: 20px; }
+
+    .hud-corner--br { bottom: 1rem; right: 1rem; }
+    .hud-corner--br::before { bottom: 0; right: 0; width: 20px; height: 1px; }
+    .hud-corner--br::after { bottom: 0; right: 0; width: 1px; height: 20px; }
+
+    /* ═══════════ RESPONSIVE ═══════════ */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(6, 8, 13, 0.97);
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid var(--border-subtle);
+        gap: 1.2rem;
+      }
+      .nav-toggle { display: flex; }
+
+      .lab-intro { grid-template-columns: 1fr; gap: 2rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+
+      .hero-cta { flex-direction: column; align-items: center; }
+
+      section { padding: 5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Montajes <span>Macgyver</span></a>
+  <button class="nav-toggle" aria-label="Menú" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#laboratorio">Laboratorio</a></li>
+    <li><a href="#sobre">Quién soy</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hud-corner hud-corner--tl"></div>
+  <div class="hud-corner hud-corner--tr"></div>
+  <div class="hud-corner hud-corner--bl"></div>
+  <div class="hud-corner hud-corner--br"></div>
+
+  <div class="arc-reactor">
+    <div class="core"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+  </div>
+
+  <h1 class="hero-title">
+    <span class="line1">Montajes</span><br>
+    <span class="line2">Macgyver</span>
+  </h1>
+
+  <p class="hero-subtitle">Ingenio sin límites · Sevilla</p>
+
+  <p class="hero-tagline">
+    Donde otros ven problemas, nosotros construimos soluciones.
+    Automatismos, estructuras metálicas, casas prefabricadas y todo lo que puedas imaginar.
+  </p>
+
+  <div class="hero-cta">
+    <a href="#servicios" class="btn btn-primary">Ver Servicios</a>
+    <a href="#laboratorio" class="btn btn-secondary">El Laboratorio</a>
+  </div>
+</section>
+
+<!-- ═══════════ SERVICIOS ═══════════ -->
+<section id="servicios">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-label">// Lo que hacemos</span>
+      <h2 class="section-title">Nuestros <span>Servicios</span></h2>
+      <div class="section-line"></div>
+      <p class="section-desc">
+        Más de 20 años transformando metal en soluciones. Desde un automatismo para tu puerta
+        hasta una casa prefabricada completa, lo hacemos todo con la misma precisión y pasión.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <span class="service-icon">⚡</span>
+        <div class="service-number">SRV_001</div>
+        <h3>Automatismos</h3>
+        <p>
+          Instalación y reparación de automatismos para todo tipo de puertas. Correderas,
+          abatibles, basculantes, seccionales... Si tiene bisagras o ruedas, lo automatizamos.
+          Motores de las mejores marcas con garantía y mantenimiento incluido.
+        </p>
+        <div class="service-tags">
+          <span class="service-tag">Correderas</span>
+          <span class="service-tag">Abatibles</span>
+          <span class="service-tag">Basculantes</span>
+          <span class="service-tag">Seccionales</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <span class="service-icon">🔩</span>
+        <div class="service-number">SRV_002</div>
+        <h3>Estructuras Metálicas</h3>
+        <p>
+          Diseño y fabricación de estructuras en hierro y aluminio a medida. Pérgolas, cubiertas,
+          naves, cerramientos y todo tipo de carpintería metálica. Del plano a la realidad,
+          con soldadura profesional y acabados impecables.
+        </p>
+        <div class="service-tags">
+          <span class="service-tag">Hierro</span>
+          <span class="service-tag">Aluminio</span>
+          <span class="service-tag">Pérgolas</span>
+          <span class="service-tag">Naves</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <span class="service-icon">🏠</span>
+        <div class="service-number">SRV_003</div>
+        <h3>Casas Prefabricadas</h3>
+        <p>
+          Construcción de casas prefabricadas con estructura metálica. Proyectos personalizados,
+          eficientes y con tiempos de ejecución reducidos. Tu hogar diseñado y construido
+          pieza a pieza, con la calidad de lo hecho a mano.
+        </p>
+        <div class="service-tags">
+          <span class="service-tag">Personalizado</span>
+          <span class="service-tag">Eficiente</span>
+          <span class="service-tag">Rápido</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-4">
+        <span class="service-icon">🔧</span>
+        <div class="service-number">SRV_004</div>
+        <h3>Mantenimiento Industrial</h3>
+        <p>
+          Servicio de mantenimiento preventivo y correctivo para instalaciones industriales
+          y comerciales. Reparaciones urgentes, revisiones periódicas y puesta a punto
+          de cualquier mecanismo o estructura.
+        </p>
+        <div class="service-tags">
+          <span class="service-tag">Preventivo</span>
+          <span class="service-tag">Correctivo</span>
+          <span class="service-tag">Urgencias</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ LABORATORIO ═══════════ -->
+<section id="laboratorio">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-label">// El taller de las ideas</span>
+      <h2 class="section-title">El <span>Laboratorio</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="lab-intro">
+      <div class="lab-text reveal">
+        <p>
+          Hay quien llega al taller para arreglar una puerta. Y hay quien llega con una servilleta
+          llena de garabatos y dice <em class="highlight">"Manuel, ¿esto se puede hacer?"</em>
+        </p>
+        <p>
+          La respuesta siempre es la misma: <strong style="color: var(--arc-blue);">"Vamos a verlo."</strong>
+        </p>
+        <p>
+          El Laboratorio es donde nacen las ideas que nadie más se atreve a construir.
+          Vehículos eléctricos, bicicletas personalizadas, prototipos funcionales...
+          Si se puede dibujar, se puede fabricar.
+        </p>
+      </div>
+
+      <div class="lab-stats reveal reveal-delay-2">
+        <div class="stat-box">
+          <div class="stat-number">20+</div>
+          <div class="stat-label">Años de experiencia</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Proyectos completados</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Ideas en la cabeza</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">1</div>
+          <div class="stat-label">Macgyver original</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-visual">🚲</div>
+        <div class="project-body">
+          <div class="project-status">● Proyecto completado</div>
+          <h3>Bicicletas a Medida</h3>
+          <p>
+            Diseño y fabricación de bicicletas personalizadas con estructura metálica propia.
+            Cada cuadro se adapta a las medidas y necesidades del ciclista. Desde urbanas
+            hasta bicicletas de carga.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-visual">🛺</div>
+        <div class="project-body">
+          <div class="project-status">● Prototipo funcional</div>
+          <h3>Triciclo Eléctrico de Limpieza</h3>
+          <p>
+            Vehículo triciclo diseñado para servicios de limpieza urbana, preparado
+            para adaptación de batería eléctrica. Compacto, maniobrable y con capacidad
+            de carga para equipo profesional.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-visual">💡</div>
+        <div class="project-body">
+          <div class="project-status">● Laboratorio abierto</div>
+          <h3>Tu Idea Aquí</h3>
+          <p>
+            ¿Tienes un proyecto en mente que nadie sabe cómo hacer? Tráenos tu idea,
+            por loca que parezca. La estudiamos, la diseñamos y la construimos. Sin límites,
+            sin "eso no se puede".
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SOBRE MANUEL ═══════════ -->
+<section id="sobre">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-label">// El hombre detrás del taller</span>
+      <h2 class="section-title">Quién <span>Soy</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-frame">
+          <span class="about-icon">🔥</span>
+          <div class="about-name">Manuel Díaz</div>
+          <div class="about-role">Fundador & Ingeniero Jefe</div>
+          <div class="about-meta">
+            <div class="about-meta-item">
+              <span class="about-meta-key">Alias</span>
+              <span class="about-meta-val">Macgyver</span>
+            </div>
+            <div class="about-meta-item">
+              <span class="about-meta-key">Base</span>
+              <span class="about-meta-val">Sevilla</span>
+            </div>
+            <div class="about-meta-item">
+              <span class="about-meta-key">Sector</span>
+              <span class="about-meta-val">Instalaciones</span>
+            </div>
+            <div class="about-meta-item">
+              <span class="about-meta-key">Especialidad</span>
+              <span class="about-meta-val">Hacer lo imposible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content reveal reveal-delay-1">
+        <h3>El Origen</h3>
+        <p>
+          A Manuel le pusieron el apodo de Macgyver porque, como el personaje de la tele,
+          es capaz de solucionar cualquier problema con lo que tenga a mano. Pero a diferencia
+          del de la tele, Manuel lo hace <span class="highlight">de verdad</span>.
+        </p>
+        <p>
+          Con más de dos décadas de experiencia en el sector de las instalaciones y la
+          carpintería metálica, ha construido de todo: desde la puerta de un garaje hasta
+          una casa entera. Y cuando no está montando cosas para clientes, está en su taller
+          inventando las suyas propias.
+        </p>
+
+        <h3>La Filosofía</h3>
+        <p>
+          En Montajes Macgyver no existe el "eso no se puede". Cada proyecto es un reto,
+          cada problema es un puzzle que resolver. Trabajamos con las manos, pensamos con
+          la cabeza, y no paramos hasta que el cliente dice
+          <span class="highlight">"esto es exactamente lo que quería"</span>.
+        </p>
+
+        <h3>El Taller</h3>
+        <p>
+          Desde nuestra nave en el Polígono Industrial La Red Norte, en Alcalá de Guadaíra,
+          damos servicio a toda la provincia de Sevilla y alrededores. Un taller equipado
+          para fabricar, soldar, cortar y montar cualquier estructura que se nos ponga por delante.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACTO ═══════════ -->
+<section id="contacto">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-label">// Hablemos</span>
+      <h2 class="section-title">Contacto <span>Directo</span></h2>
+      <div class="section-line"></div>
+      <p class="section-desc">
+        ¿Tienes un proyecto en mente? ¿Necesitas un presupuesto? Llámanos directamente
+        o envía un mensaje. Respondemos en menos de 24 horas.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="reveal">
+        <ul class="contact-info-list">
+          <li class="contact-info-item">
+            <div class="contact-info-icon">📞</div>
+            <div>
+              <div class="contact-info-label">Teléfono</div>
+              <div class="contact-info-value">
+                <a href="tel:+34629188667">629 18 86 67</a>
+              </div>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <div class="contact-info-icon">📍</div>
+            <div>
+              <div class="contact-info-label">Ubicación</div>
+              <div class="contact-info-value">
+                P.I. La Red Norte<br>
+                Calle Veintidós, Nave 22<br>
+                Alcalá de Guadaíra, Sevilla
+              </div>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <div class="contact-info-icon">🕐</div>
+            <div>
+              <div class="contact-info-label">Horario</div>
+              <div class="contact-info-value">
+                Lunes a Viernes: 8:00 - 19:00<br>
+                Sábados: 9:00 - 14:00
+              </div>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <div class="contact-info-icon">🌐</div>
+            <div>
+              <div class="contact-info-label">Web actual</div>
+              <div class="contact-info-value">
+                <a href="https://www.montajesmacgyver.com" target="_blank">montajesmacgyver.com</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="name">Nombre</label>
+            <input type="text" id="name" name="name" required placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="tu@email.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Teléfono</label>
+            <input type="tel" id="phone" name="phone" placeholder="Opcional">
+          </div>
+          <div class="form-group">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" required placeholder="Cuéntanos tu proyecto o idea..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Enviar Mensaje</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      Montajes <span>Macgyver</span> · Sevilla
+    </div>
+    <div class="footer-social">
+      <a href="https://www.facebook.com/montajesmacgyver" target="_blank" aria-label="Facebook">f</a>
+    </div>
+    <div class="footer-legal">
+      &copy; 2024 Montajes Macgyver. Todos los derechos reservados.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ═══════════ NAV SCROLL ═══════════
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ═══════════ SCROLL REVEAL ═══════════
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ═══════════ SMOOTH SCROLL ═══════════
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelector('.nav-links').classList.remove('open');
+      }
+    });
+  });
+
+  // ═══════════ FORM HANDLER ═══════════
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '✓ MENSAJE ENVIADO';
+    btn.style.borderColor = '#27ae60';
+    btn.style.color = '#27ae60';
+    setTimeout(() => {
+      btn.textContent = 'ENVIAR MENSAJE';
+      btn.style.borderColor = '';
+      btn.style.color = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
